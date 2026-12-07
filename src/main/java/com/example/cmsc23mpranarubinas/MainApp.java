@@ -1,13 +1,10 @@
 package com.example.cmsc23mpranarubinas;
 
-import com.example.cmsc23mpranarubinas.model.Question;
-import com.example.cmsc23mpranarubinas.model.QuestionBank;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
-import java.util.List;
 
 
 public class MainApp extends Application {

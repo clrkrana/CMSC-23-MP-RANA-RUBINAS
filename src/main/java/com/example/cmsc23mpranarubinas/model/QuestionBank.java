@@ -1,3 +1,6 @@
+// Stage 3B: QuestionBank Class
+// Goal: Make a class that contains all the questions.
+
 package com.example.cmsc23mpranarubinas.model;
 
 import java.util.ArrayList;

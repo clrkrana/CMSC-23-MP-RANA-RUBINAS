@@ -1,3 +1,6 @@
+// Stage 3A: Question Class
+// Goal:
+
 package com.example.cmsc23mpranarubinas.model;
 
 // Fields (Data every question stores)
