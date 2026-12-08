@@ -1,6 +1,3 @@
-// Stage 4: PrizeLadder Class
-// Goal: A class that knows the prize for each level, the "safe levels", and what value the player keep after a wrong answer.
-
 package com.example.cmsc23mpranarubinas.model;
 
 import java.util.Locale; // Java import for currency symbols and thousand separators
