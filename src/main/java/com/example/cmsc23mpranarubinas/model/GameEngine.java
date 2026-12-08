@@ -14,6 +14,7 @@ public class GameEngine {
     private boolean phoneUsed = false;
     private boolean audienceUsed = false;
     private final Random random = new Random();
+    private final List<Integer> hiddenChoices = new ArrayList<>();   // Choices hidden by 50:50 on the CURRENT question
 
     // Checking whether Lifelines are available or already used
     public boolean isFiftyFiftyAvailable() {
@@ -44,6 +45,7 @@ public class GameEngine {
         Collections.shuffle(wrongChoices, random);   // Mixes the 3 wrong answers
         toHide.add(wrongChoices.get(0));   // Hide any two of the 3 wrong answers
         toHide.add(wrongChoices.get(1));
+        hiddenChoices.addAll(toHide);   // Remember them, so Phone and Audience will not point to a hidden choice
         return toHide;
     }
 
@@ -69,11 +71,13 @@ public class GameEngine {
             return correct; // Friend is right
         }
 
-        int wrong;   // Friend is wrong. Pick a wrong choice.
-        do {
-            wrong = random.nextInt(4);
-        } while (wrong == correct);
-        return wrong;
+        List<Integer> visibleWrong = new ArrayList<>();   // Friend is wrong. Pick a wrong choice that is still visible.
+        for (int i = 0; i < 4; i++) {
+            if (i != correct && !hiddenChoices.contains(i)) {
+                visibleWrong.add(i);
+            }
+        }
+        return visibleWrong.get(random.nextInt(visibleWrong.size()));
     }
 
     // Logic for Audience
@@ -103,21 +107,24 @@ public class GameEngine {
 
         List<Integer> wrongChoices = new ArrayList<>();
         for (int i = 0; i < 4; i++) {
-            if (i != correct) {
+            if (i != correct && !hiddenChoices.contains(i)) {   // Hidden choices get 0%
                 wrongChoices.add(i);
             }
         }
         Collections.shuffle(wrongChoices, random);   // Shuffles so the wrong choice that gets the biggest percentage share is not the same everytime
 
-        int first = random.nextInt(remaining + 1);   // Gives the first wrong answer a random share of the leftover percentage (0 up to all of it).
-        int second = random.nextInt(remaining - first + 1);   // Gives the second wrong answer a random share of what the first one didn't take.
-        int third = remaining - first - second;   // Gives the third wrong answer whatever is left, so the total is always exactly 100.
-
         int [] result = new int [4];
         result[correct] = correctShare;
-        result[wrongChoices.get(0)] = first;
-        result[wrongChoices.get(1)] = second;
-        result[wrongChoices.get(2)] = third;
+        for (int k = 0; k < wrongChoices.size(); k++) {
+            int share;
+            if (k == wrongChoices.size() - 1) {
+                share = remaining;   // The last visible wrong choice gets whatever is left, so the total is always exactly 100.
+            } else {
+                share = random.nextInt(remaining + 1);   // Gives this wrong choice a random share of what is left (0 up to all of it).
+            }
+            result[wrongChoices.get(k)] = share;
+            remaining -= share;
+        }
         return result;
     }
 
@@ -127,6 +134,7 @@ public class GameEngine {
         fiftyFiftyUsed = false;   // 50:50 us available again
         phoneUsed = false;   // Phone a Friend is available again
         audienceUsed = false;   // Ask the Audience is available again
+        hiddenChoices.clear();   // Nothing is hidden anymore
     }
 
 
@@ -157,6 +165,7 @@ public class GameEngine {
     public void nextQuestion() {
         if (!isLastQuestion()) {
             currentIndex++;
+            hiddenChoices.clear();   // 50:50 only affects the question it was used on
         }
     }
 
