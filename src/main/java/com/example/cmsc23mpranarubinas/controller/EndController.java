@@ -9,6 +9,8 @@ import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.MediaView;
+import com.example.cmsc23mpranarubinas.util.SoundManager;
+import javafx.scene.control.Button;
 
 public class EndController {
 
@@ -20,6 +22,7 @@ public class EndController {
     @FXML private Label titleLabel;
     @FXML private Label messageLabel;
     @FXML private Label prizeLabel;
+    @FXML private Button playAgainButton;
 
     private VideoBackground video;
 
@@ -27,9 +30,12 @@ public class EndController {
     public void initialize() {
         video = new VideoBackground(backgroundView, root);
         video.play(MEDIA + "game_bg.mp4");
+        SoundManager.addButtonSounds(playAgainButton);
     }
 
     public void setResult(boolean won, int prize) {
+        SoundManager.stop(SoundManager.Sound.WRONG, SoundManager.Sound.CORRECT);
+        SoundManager.play(won ? SoundManager.Sound.WIN : SoundManager.Sound.GAME_OVER);
         if (won) {
             titleLabel.setText("CONGRATULATIONS!");
             titleLabel.getStyleClass().add("end-win");
@@ -44,6 +50,7 @@ public class EndController {
 
     @FXML
     private void onPlayAgainClicked() {
+        SoundManager.stop(SoundManager.Sound.WIN, SoundManager.Sound.GAME_OVER);
         try {
             Parent gameRoot = FXMLLoader.load(getClass().getResource(VIEW + "GameView.fxml"));
             video.stop();

@@ -16,6 +16,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.MediaView;
 import javafx.util.Duration;
+import com.example.cmsc23mpranarubinas.util.SoundManager;
+import com.example.cmsc23mpranarubinas.util.SoundManager.Sound;
 
 public class GameController {
 
@@ -65,6 +67,9 @@ public class GameController {
         video.play(MEDIA + "game_bg.mp4");
 
         showQuestion();
+
+        SoundManager.addButtonSounds(answerA, answerB, answerC, answerD,
+                fiftyFiftyButton, phoneButton, audienceButton, playAgainButton);
     }
 
     private void showQuestion() {
@@ -91,14 +96,17 @@ public class GameController {
             return;
         }
         locked = true;
+        SoundManager.stop(Sound.FIFTY_FIFTY, Sound.PHONE, Sound.AUDIENCE);
 
         int chosen = Arrays.asList(answerButtons).indexOf((Button) event.getSource());
         int correct = engine.getCurrentQuestion().getCorrectIndex();
 
         if (engine.isCorrect(chosen)) {
+            SoundManager.play(Sound.CORRECT);
             answerButtons[chosen].getStyleClass().add("answer-correct");   // text turns blue
             pauseThen(CORRECT_DELAY, this::goToNextQuestion);
         } else {
+            SoundManager.play(Sound.WRONG);
             answerButtons[chosen].getStyleClass().add("answer-wrong");   // text turns red if answer is wrong
             answerButtons[correct].getStyleClass().add("answer-correct");   // shows right answer (blue text)
             int prize = engine.getPrizeOnLoss();
@@ -138,6 +146,7 @@ public class GameController {
         if (locked || !engine.isFiftyFiftyAvailable()) {
             return;
         }
+        SoundManager.play(Sound.FIFTY_FIFTY);
         for (int i : engine.useFiftyFifty()) {   // to hide two wrong choices
             answerButtons[i].setText("");
             answerButtons[i].setDisable(true);
@@ -150,6 +159,7 @@ public class GameController {
         if (locked || !engine.isPhoneAvailable()) {
             return;
         }
+        SoundManager.play(Sound.PHONE);
         int pick = engine.usePhoneAFriend();
         lifelineResultLabel.setText("Your friend thinks the answer is " + LETTERS[pick] + ".");
         refreshLifelineButtons();
@@ -160,6 +170,7 @@ public class GameController {
         if (locked || !engine.isAudienceAvailable()) {
             return;
         }
+        SoundManager.play(Sound.AUDIENCE);
         int[] pct = engine.useAskAudience();   // generate 4 percentages that add up to 100
         lifelineResultLabel.setText("A: " + pct[0] + "%    B: " + pct[1] + "%    C: " + pct[2]
                 + "%    D: " + pct[3] + "%");
@@ -171,6 +182,7 @@ public class GameController {
         if (pendingPause != null) {
             pendingPause.stop();
         }
+        SoundManager.stop(Sound.CORRECT, Sound.WRONG, Sound.FIFTY_FIFTY, Sound.PHONE, Sound.AUDIENCE);
         engine.reset();
         showQuestion();   // re-enables the lifeline buttons
     }

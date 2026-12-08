@@ -10,6 +10,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
+import com.example.cmsc23mpranarubinas.util.SoundManager;
+import javafx.scene.control.Button;
 
 public class StartController {
 
@@ -19,6 +21,7 @@ public class StartController {
     @FXML private StackPane root;
     @FXML private MediaView backgroundView;
     @FXML private ImageView startButtonImage;
+    @FXML private Button startButton;
 
     private MediaPlayer player;
     private Image normalImage;
@@ -31,6 +34,7 @@ public class StartController {
         normalImage = loadImage("start_button.png");
         hoverImage = loadImage("start_button_hover.png");
         startButtonImage.setImage(normalImage);
+        SoundManager.addButtonSounds(startButton);
 
         setUpBackgroundVideo();
     }
@@ -101,6 +105,7 @@ public class StartController {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(
                 "/com/example/cmsc23mpranarubinas/view/GameView.fxml"));
         root.getScene().setRoot(loader.load());
+        SoundManager.stop(SoundManager.Sound.THEME);
     }
 
 
