@@ -18,7 +18,7 @@
                 <Label fx:id="titleLabel" styleClass="end-title" text="GAME OVER" />
                 <Label fx:id="messageLabel" styleClass="end-message" text="You walk away with" textAlignment="CENTER" wrapText="true" />
                 <Label fx:id="prizeLabel" styleClass="end-prize" text="₱0" />
-                <Button onAction="#onPlayAgainClicked" styleClass="end-button" text="Play Again" />
+                <Button fx:id="playAgainButton" onAction="#onPlayAgainClicked" styleClass="end-button" text="Play Again" />
             </children>
         </VBox>
     </children>

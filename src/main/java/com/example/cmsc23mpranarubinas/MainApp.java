@@ -5,6 +5,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import com.example.cmsc23mpranarubinas.util.SoundManager;
 
 public class MainApp extends Application {
 
@@ -17,6 +18,7 @@ public class MainApp extends Application {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
+        SoundManager.play(SoundManager.Sound.THEME);
     }
 
     public static void main(String[] args) {
