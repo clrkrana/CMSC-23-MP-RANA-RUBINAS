@@ -15,6 +15,7 @@ public class MainApp extends Application {
 
         stage.setTitle("Who Wants to Be a Millionaire?");
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 

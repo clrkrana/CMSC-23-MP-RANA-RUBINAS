@@ -1,7 +1,8 @@
 package com.example.cmsc23mpranarubinas.controller;
 
 import java.net.URL;
-
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -96,10 +97,14 @@ public class StartController {
     }
 
     @FXML
-    private void onStartClicked() {
+    private void onStartClicked() throws IOException {
         System.out.println("Start button clicked!");
         cleanup();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(
+                "/com/example/cmsc23mpranarubinas/view/GameView.fxml"));
+        root.getScene().setRoot(loader.load());
     }
+
 
     public void cleanup() {
         if(backgroundView != null) {
