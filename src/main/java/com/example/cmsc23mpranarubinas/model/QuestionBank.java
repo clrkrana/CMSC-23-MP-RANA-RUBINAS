@@ -1,6 +1,3 @@
-// Stage 3B: QuestionBank Class
-// Goal: Make a class that contains all the questions.
-
 package com.example.cmsc23mpranarubinas.model;
 
 import java.util.ArrayList;
@@ -49,11 +46,11 @@ public class QuestionBank {
                 "Skin", "Lungs", "Large Intestine", "Small Intestine", 0));
 
         // Question 9
-        list.add(new Question("Which animal is most widely cited as having internal organs (especially the heart, kidneys, and lungs) that closely resemble human organs in size and anatomy?",
+        list.add(new Question("Which animal is most widely cited as having internal organs that closely resemble human organs in size and anatomy?",
                 "Cow", "Pig", "Horse", "Sea Cow", 1));
 
         // Question 10
-        list.add(new Question("Manila became the capital of the Philippines so ships could enter and exit more easily and trade could grow. Which city was originally set up as the first Spanish settlement before the capital moved to Manila?",
+        list.add(new Question("Before Manila became the capital, which city was the first Spanish settlement in the Philippines?",
                 "Vigan", "Cebu", "Iloilo", "Zamboanga", 1));
 
 
