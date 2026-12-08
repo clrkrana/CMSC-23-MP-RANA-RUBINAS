@@ -28,7 +28,6 @@ public class StartController {
     public void initialize() {
         System.out.println("[video] initialize called");
 
-        // Load both button images once, so hovering never flickers.
         normalImage = loadImage("start_button.png");
         hoverImage = loadImage("start_button_hover.png");
         startButtonImage.setImage(normalImage);
@@ -68,11 +67,10 @@ public class StartController {
             player.statusProperty().addListener((obs, oldStatus, newStatus) ->
                     System.out.println("[video] status: " + newStatus));
 
-            player.setCycleCount(MediaPlayer.INDEFINITE);   // loop forever
-            player.setMute(true);                           // remove this line to hear the video's sound
+            player.setCycleCount(MediaPlayer.INDEFINITE);   // video will loop forever
 
             backgroundView.setMediaPlayer(player);
-            backgroundView.setPreserveRatio(false);         // stretch to fill the window
+            backgroundView.setPreserveRatio(true);   // game won't stretch even when set to full screen
             backgroundView.fitWidthProperty().bind(root.widthProperty());
             backgroundView.fitHeightProperty().bind(root.heightProperty());
 

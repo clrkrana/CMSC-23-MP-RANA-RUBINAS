@@ -10,7 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.MediaView;
 
-/** Controller for EndView.fxml: the Game Over / You Win screen. */
 public class EndController {
 
     private static final String VIEW = "/com/example/cmsc23mpranarubinas/view/";
@@ -30,7 +29,6 @@ public class EndController {
         video.play(MEDIA + "game_bg.mp4");
     }
 
-    /** Called by GameController right after loading this screen. */
     public void setResult(boolean won, int prize) {
         if (won) {
             titleLabel.setText("CONGRATULATIONS!");
@@ -49,7 +47,7 @@ public class EndController {
         try {
             Parent gameRoot = FXMLLoader.load(getClass().getResource(VIEW + "GameView.fxml"));
             video.stop();
-            root.getScene().setRoot(gameRoot);   // a fresh GameView means a fresh GameEngine
+            root.getScene().setRoot(gameRoot);
         } catch (IOException e) {
             e.printStackTrace();
         }

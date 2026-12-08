@@ -1,5 +1,4 @@
-/* game.css - look and feel for GameView.fxml (artwork is in the PNGs; CSS only styles text and buttons) */
-.game-root { -fx-background-color: black; }   /* fallback if the video does not load */
+.game-root { -fx-background-color: black; }
 
 .question-label {
     -fx-text-fill: white; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 26px;
@@ -12,14 +11,12 @@
     -fx-cursor: hand;
     -fx-focus-color: transparent; -fx-faint-focus-color: transparent;
 }
-.answer-button:hover:enabled { -fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 25; }
-.answer-button:disabled { -fx-opacity: 0.25; }   /* used by 50:50 on the removed answers */
+.answer-button:hover:enabled { -fx-background-color: #FFFFFF1F; -fx-background-radius: 25; }
+.answer-button:disabled { -fx-opacity: 0.25; }
 
-/* Feedback colors: step 7 adds one of these classes to an answer button (text turns blue / red) */
 .answer-button.answer-correct { -fx-text-fill: #4da6ff; }
 .answer-button.answer-wrong   { -fx-text-fill: #ff4d4d; }
 
-/* Lifeline image buttons (same trick as the Start button) */
 .lifeline-button {
     -fx-background-color: transparent; -fx-padding: 0; -fx-cursor: hand;
     -fx-focus-color: transparent; -fx-faint-focus-color: transparent;
@@ -27,19 +24,18 @@
 .lifeline-button:disabled { -fx-opacity: 0.35; }
 
 .small-button {
-    -fx-background-color: rgba(255,255,255,0.25); -fx-text-fill: white; -fx-font-weight: bold;
+    -fx-background-color: #FFFFFF40; -fx-text-fill: #FFFFFFFF; -fx-font-weight: bold;
     -fx-background-radius: 15; -fx-cursor: hand;
 }
-.info-label { -fx-text-fill: white; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 18px; }
+.info-label { -fx-text-fill: #FFFFFFFF; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 18px; }
 .lifeline-result {
     -fx-text-fill: #ffd54f; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 22px;
     -fx-alignment: center; -fx-text-alignment: center;
 }
 
-/* ---------- End screen (EndView.fxml) ---------- */
 .end-panel {
-    -fx-background-color: rgba(30, 10, 60, 0.75);
-    -fx-border-color: rgba(255,255,255,0.6); -fx-border-width: 2;
+    -fx-background-color: #1E0A3CBF;
+    -fx-border-color: #FFFFFF99; -fx-border-width: 2;
     -fx-background-radius: 40; -fx-border-radius: 40;
 }
 .end-title   { -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 52px; -fx-font-weight: bold; }
@@ -48,7 +44,7 @@
 .end-message { -fx-text-fill: white; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 24px; }
 .end-prize   { -fx-text-fill: white; -fx-font-family: "Garamond", "Georgia", serif; -fx-font-size: 60px; -fx-font-weight: bold; }
 .end-button {
-    -fx-background-color: rgba(255,255,255,0.25); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;
+    -fx-background-color: #FFFFFF40; -fx-text-fill: #FFFFFFFF; -fx-font-size: 20px; -fx-font-weight: bold;
     -fx-background-radius: 25; -fx-padding: 10 40 10 40; -fx-cursor: hand;
 }
-.end-button:hover { -fx-background-color: rgba(255,255,255,0.4); }
+.end-button:hover { -fx-background-color: #FFFFFF66; }
