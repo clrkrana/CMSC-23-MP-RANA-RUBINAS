@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.media.MediaView?>
+
+<!--
+  LAYERS (bottom to top):
+  1. backgroundView  - looping video (set up in GameController)
+  2. templateImage   - game_template.png (frame, baked-in ladder, blank question/answer shapes)
+  3. highlight0..14  - full-canvas transparent PNGs; only the current level is visible
+  4. AnchorPane      - text and buttons placed on top of the artwork (positions in pixels)
+  highlightN = ladder level index N (highlight0 = highlight_01.png = Q1)
+-->
+<StackPane fx:id="root" prefHeight="700.0" prefWidth="1100.0" styleClass="game-root" stylesheets="@../css/game.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cmsc23mpranarubinas.controller.GameController">
+    <children>
+        <MediaView fx:id="backgroundView" managed="false" />
+
+        <ImageView fx:id="templateImage" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false">
+            <image><Image url="@../images/game_template.png" /></image>
+        </ImageView>
+
+        <ImageView fx:id="highlight0" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_01.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight1" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_02.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight2" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_03.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight3" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_04.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight4" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_05.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight5" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_06.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight6" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_07.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight7" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_08.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight8" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_09.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight9" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_10.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight10" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_11.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight11" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_12.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight12" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_13.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight13" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_14.png" /></image>
+        </ImageView>
+        <ImageView fx:id="highlight14" fitHeight="700.0" fitWidth="1100.0" mouseTransparent="true" preserveRatio="false" visible="false">
+            <image><Image url="@../images/highlight_15.png" /></image>
+        </ImageView>
+
+        <AnchorPane maxHeight="700.0" maxWidth="1100.0" pickOnBounds="false" prefHeight="700.0" prefWidth="1100.0">
+            <children>
+                <!-- Top area: Play Again, question counter, lifelines -->
+                <Button fx:id="playAgainButton" layoutX="342.0" layoutY="50.0" onAction="#onPlayAgainClicked" styleClass="small-button" text="Play Again" />
+                <Label fx:id="questionNumberLabel" layoutX="470.0" layoutY="52.0" prefWidth="220.0" styleClass="info-label" text="Question 1 of 15" />
+
+                <Button fx:id="fiftyFiftyButton" layoutX="796.0" layoutY="51.0" onAction="#onFiftyFiftyClicked" styleClass="lifeline-button">
+                    <graphic><ImageView fitWidth="70.0" preserveRatio="true"><image><Image url="@../images/lifeline_5050.png" /></image></ImageView></graphic>
+                </Button>
+                <Button fx:id="phoneButton" layoutX="876.0" layoutY="51.0" onAction="#onPhoneClicked" styleClass="lifeline-button">
+                    <graphic><ImageView fitWidth="70.0" preserveRatio="true"><image><Image url="@../images/lifeline_phone.png" /></image></ImageView></graphic>
+                </Button>
+                <Button fx:id="audienceButton" layoutX="957.0" layoutY="51.0" onAction="#onAudienceClicked" styleClass="lifeline-button">
+                    <graphic><ImageView fitWidth="70.0" preserveRatio="true"><image><Image url="@../images/lifeline_audience.png" /></image></ImageView></graphic>
+                </Button>
+
+                <!-- Question: sits inside the big shape -->
+                <Label fx:id="questionLabel" alignment="CENTER" layoutX="450.0" layoutY="205.0" prefHeight="123.0" prefWidth="570.0" styleClass="question-label" text="Question text goes here?" textAlignment="CENTER" wrapText="true" />
+
+                <!-- Answers: A/C on top row, B/D on bottom row (like the mockup) -->
+                <Button fx:id="answerA" alignment="CENTER_LEFT" layoutX="440.0" layoutY="380.0" onAction="#onAnswerClicked" prefHeight="52.0" prefWidth="250.0" styleClass="answer-button" text="A. Answer" />
+                <Button fx:id="answerC" alignment="CENTER_LEFT" layoutX="755.0" layoutY="380.0" onAction="#onAnswerClicked" prefHeight="52.0" prefWidth="270.0" styleClass="answer-button" text="C. Answer" />
+                <Button fx:id="answerB" alignment="CENTER_LEFT" layoutX="440.0" layoutY="450.0" onAction="#onAnswerClicked" prefHeight="52.0" prefWidth="250.0" styleClass="answer-button" text="B. Answer" />
+                <Button fx:id="answerD" alignment="CENTER_LEFT" layoutX="755.0" layoutY="450.0" onAction="#onAnswerClicked" prefHeight="52.0" prefWidth="270.0" styleClass="answer-button" text="D. Answer" />
+
+                <!-- Phone / Audience results appear here, under the answers -->
+                <Label fx:id="lifelineResultLabel" alignment="CENTER" layoutX="440.0" layoutY="530.0" prefHeight="80.0" prefWidth="585.0" styleClass="lifeline-result" textAlignment="CENTER" wrapText="true" />
+            </children>
+        </AnchorPane>
+    </children>
+</StackPane>
