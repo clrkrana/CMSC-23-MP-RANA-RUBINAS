@@ -76,7 +76,7 @@ public class QuestionBank {
                 "Corazon Aquino", "Ramon Magsaysay", "Manuel L. Quezon", "Fidel V. Ramos", 3));
 
         // Question 15
-        list.add(new Question("To uplift the image of the native Filipino dogs (previously referred to as askals or asong kalye) the Philippine Animal Welfare Society (PAWS) pushed to rebrand them as aspins, short for asong Pinoy. When was this shift to the term aspin pushed by PAWS?",
+        list.add(new Question("In what year did PAWS push to rebrand askals (asong kalye) as aspins (asong Pinoy)?",
                 "2001", "2018", "2007", "2014", 2));
 
 
