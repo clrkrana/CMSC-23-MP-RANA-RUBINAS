@@ -14,8 +14,8 @@ public class SoundManager {
 
     public enum Sound {
         THEME("theme.mp3"),
-        HOVER("hover.wav"),
-        CLICK("click.wav"),
+        HOVER("hover.mp3"),
+        CLICK("click.mp3"),
         CORRECT("correct.mp3"),
         WRONG("wrong.mp3"),
         FIFTY_FIFTY("fifty_fifty.mp3"),

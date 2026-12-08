@@ -13,6 +13,7 @@ import javafx.scene.media.MediaView;
 import com.example.cmsc23mpranarubinas.util.SoundManager;
 import javafx.scene.control.Button;
 
+//   Controls the start screen, button hover/click states, and intro background video
 public class StartController {
 
     private static final String IMAGES = "/com/example/cmsc23mpranarubinas/images/";
@@ -48,6 +49,7 @@ public class StartController {
         return new Image(url.toExternalForm());
     }
 
+    //   Sets up and plays the looping start screen background video
     private void setUpBackgroundVideo() {
         System.out.println("[video] setUpBackgroundVideo called");
 
@@ -98,6 +100,7 @@ public class StartController {
         }
     }
 
+    //   Cleans up start screen resources, opens the game screen, and stops the theme sound
     @FXML
     private void onStartClicked() throws IOException {
         System.out.println("Start button clicked!");

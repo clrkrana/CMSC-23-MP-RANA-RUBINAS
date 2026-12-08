@@ -19,6 +19,7 @@ import javafx.util.Duration;
 import com.example.cmsc23mpranarubinas.util.SoundManager;
 import com.example.cmsc23mpranarubinas.util.SoundManager.Sound;
 
+//   Controls main game screen including questions, lifelines, and prize ladder
 public class GameController {
 
     private static final String VIEW = "/com/example/cmsc23mpranarubinas/view/";
@@ -58,6 +59,7 @@ public class GameController {
 
     @FXML
     public void initialize() {
+        //   Group UI controls, start background vid, and show first question
         answerButtons = new Button[]{answerA, answerB, answerC, answerD};
         highlights = new ImageView[]{highlight0, highlight1, highlight2, highlight3, highlight4,
                 highlight5, highlight6, highlight7, highlight8, highlight9,
@@ -68,10 +70,10 @@ public class GameController {
 
         showQuestion();
 
-        SoundManager.addButtonSounds(answerA, answerB, answerC, answerD,
-                fiftyFiftyButton, phoneButton, audienceButton, playAgainButton);
+        SoundManager.addButtonSounds(playAgainButton);
     }
 
+    //   Loads current question and choices, current lifelines available, and the ladder highlight
     private void showQuestion() {
         Question q = engine.getCurrentQuestion();
         questionNumberLabel.setText("Question " + engine.getQuestionNumber()
@@ -90,6 +92,7 @@ public class GameController {
         refreshLifelineButtons();
     }
 
+    //   Checks the chosen answer and moves to the next screen or question
     @FXML
     private void onAnswerClicked(ActionEvent event) {
         if (locked) {
@@ -114,6 +117,7 @@ public class GameController {
         }
     }
 
+    //   Goes to the win screen on the last question, or advances to the next one
     private void goToNextQuestion() {
         if (engine.isLastQuestion()) {
             showEndScreen(true, engine.getPrizeOnWin());
@@ -123,24 +127,28 @@ public class GameController {
         }
     }
 
+    //   Waits a short time before running the next game step
     private void pauseThen(double seconds, Runnable action) {
         pendingPause = new PauseTransition(Duration.seconds(seconds));
         pendingPause.setOnFinished(e -> action.run());
         pendingPause.play();
     }
 
+    //   Shows the highlight image for the current question level
     private void highlightLadder(int currentIndex) {
         for (int i = 0; i < highlights.length; i++) {
             highlights[i].setVisible(i == currentIndex);
         }
     }
 
+    //   Enables or disables lifeline buttons based on whether they are used
     private void refreshLifelineButtons() {
         fiftyFiftyButton.setDisable(!engine.isFiftyFiftyAvailable());
         phoneButton.setDisable(!engine.isPhoneAvailable());
         audienceButton.setDisable(!engine.isAudienceAvailable());
     }
 
+    //   Removes two wrong choices for the current question
     @FXML
     private void onFiftyFiftyClicked() {
         if (locked || !engine.isFiftyFiftyAvailable()) {
@@ -154,6 +162,7 @@ public class GameController {
         refreshLifelineButtons();
     }
 
+    //   Shows a simulated friend suggestion
     @FXML
     private void onPhoneClicked() {
         if (locked || !engine.isPhoneAvailable()) {
@@ -165,6 +174,7 @@ public class GameController {
         refreshLifelineButtons();
     }
 
+    //   Shows simulated audience percentages
     @FXML
     private void onAudienceClicked() {
         if (locked || !engine.isAudienceAvailable()) {
@@ -177,6 +187,7 @@ public class GameController {
         refreshLifelineButtons();
     }
 
+    //   Restarts the game from Question 1
     @FXML
     private void onPlayAgainClicked() {
         if (pendingPause != null) {
@@ -187,6 +198,7 @@ public class GameController {
         showQuestion();   // re-enables the lifeline buttons
     }
 
+    //   Opens the end screen and stops the game background video
     private void showEndScreen(boolean won, int prize) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(VIEW + "EndView.fxml"));

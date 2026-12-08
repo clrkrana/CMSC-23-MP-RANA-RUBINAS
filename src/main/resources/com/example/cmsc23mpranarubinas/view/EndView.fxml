@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.media.MediaView?>
 
+<!-- End screen layout for win or game over -->
 <StackPane fx:id="root" prefHeight="700.0" prefWidth="1100.0" styleClass="game-root" stylesheets="@../css/game.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.cmsc23mpranarubinas.controller.EndController">
     <children>
         <MediaView fx:id="backgroundView" managed="false" />
@@ -18,6 +19,7 @@
                 <Label fx:id="titleLabel" styleClass="end-title" text="GAME OVER" />
                 <Label fx:id="messageLabel" styleClass="end-message" text="You walk away with" textAlignment="CENTER" wrapText="true" />
                 <Label fx:id="prizeLabel" styleClass="end-prize" text="₱0" />
+                <!-- Restarts the game -->
                 <Button fx:id="playAgainButton" onAction="#onPlayAgainClicked" styleClass="end-button" text="Play Again" />
             </children>
         </VBox>
