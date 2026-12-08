@@ -68,8 +68,8 @@ public class QuestionBank {
                 "UP Diliman", "UP Baguio", "UP Manila", "UP Los Baños", 2));
 
         // Question 13
-        list.add(new Question("What is the complete birth name of the Philippine national hero José Rizal, including all of his given family names?",
-                "José Francisco Rizal Mercado y Alonzo Realonda", "José Protasio Rizal Mercado y Alonso Realonda", "José Protasio Mercado y Alonso Quintos", "José Paciano Rizal Mercado y Teodora Alonso", 1));
+        list.add(new Question("Which treaty transferred sovereignty of the Philippines from Spain to the United States in 1898?",
+                "Biak-na-Bato Pact", "Treaty of Zaragoza", "Treaty of Tordesillas", "Treaty of Paris", 3));
 
         // Question 14
         list.add(new Question("Who became the first president of the Philippines elected under the 1987 Constitution following the People Power Revolution?",
